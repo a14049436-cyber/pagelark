@@ -54,6 +54,7 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:600;padding:6px 0}.sh
 .d-sorry .sheet{background:#fff3b8}.d-sorry .line.ok{background:#fffbe6}.d-cv .name,.d-cv .sub{text-align:left;padding-left:8px}
 .eject .sheet{animation:eject .8s cubic-bezier(.6,0,.9,.6) forwards}@keyframes eject{to{transform:translateY(-108%)}}
 .card{position:absolute;inset:0;z-index:3;background:#fff;padding:26px clamp(18px,4vw,38px);overflow:auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.view.on .sheet{position:absolute;inset:0;overflow:hidden}.view.on .card{position:relative;flex:1}
 .card h2{font-size:clamp(30px,4vw,40px)}.card p{margin:.55em 0;font-size:18px;max-width:38ch}.card blockquote{margin:.5em 0;font:600 23px/1.3 Serif4,Georgia,serif;color:var(--red)}
 .card .plain{color:var(--ink)}.card .stars{font-size:38px;letter-spacing:3px;color:#e59a00}.card .tiny{font-size:15px;border-top:1px solid #dde3f0;padding-top:12px;margin-top:16px;color:#33415f}.card .tiny a{color:var(--edit);font-weight:600}
 .gary{position:sticky;bottom:0;z-index:4;background:var(--ink);color:#fff;border-radius:0 0 18px 18px;display:flex;align-items:center;gap:12px;padding:8px 14px;min-height:84px}
@@ -159,13 +160,13 @@ function type(o){const w=o.b.querySelector(".w"),to=o.x[1];w.className="fix";if(
 function draw(){const s=Math.max(0,left);$("inkbar").style.transform="scaleX("+s/doc.time+")";$("left").textContent=on||s?"Printing in "+Math.ceil(s):"Printing";$("doc").classList.toggle("hurry",on&&s<=8);$("doc").classList.toggle("printed",!on&&!s)}
 function loop(){const n=performance.now();if(on&&!document.hidden){left-=(n-mark)/1000;const c=Math.ceil(left);if(c<=8&&c<secTick&&c>0){secTick=c;tone(c%2?880:700,.04,"square",.025);if(c===8||n-lastSay>3200)say(PANIC[c%3],"panic");else $("gary").classList.add("panic")}if(left<=0){left=0;lose()}draw()}mark=n}
 /* cards */
-function card(...k){const c=$("card");c.replaceChildren(...k);c.hidden=false;c.scrollTop=0;$("sheet").inert=true;$("hint").hidden=true;const b=c.querySelector("button");b&&b.focus({preventScroll:true})}
+function card(...k){const c=$("card");c.replaceChildren(...k);c.hidden=false;c.parentNode.classList.add("on");scrollTo(0,0);$("sheet").inert=true;$("hint").hidden=true;const b=c.querySelector("button");b&&b.focus({preventScroll:true})}
 const btn=(t,f,c="big")=>{const b=el("button",c,t);b.type="button";b.onclick=f;return b},box=(...k)=>{const d=el("div");d.append(...k);return d};
 const plug=d=>{const p=el("p","tiny",d.ad+" "),a=el("a","","Fix it on your phone with Pagelark");a.href="https://play.google.com/store/apps/details?id=io.github.a14049436_cyber.pagelark&referrer=utm_source%3Dpagelarkapp%26utm_medium%3Dsite%26utm_campaign%3Dcard";p.append(a);return p};
 function brief(){doc=mode==="story"?DOCS[lv]:{...DAILY,file:DAILY.file.replace("@",new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"}).replace(" ","_"))};
  const plays=store.get("plays",0),seed=mode==="daily"?dnum():Math.floor(Math.random()*1e9);lay(doc,seed,mode==="story"&&plays===0);$("file").textContent=doc.file;left=doc.time;on=false;$("doc").classList.remove("hurry");$("inkbar").style.transform="scaleX(1)";$("left").textContent="Printer warming up";side();
  card(el("h2","",doc.head),el("p","",doc.bad+" lines are wrong. You have "+doc.time+" seconds."),el("p","",lv||mode==="daily"?"Fix them quickly in a row for more points.":"Tap a line that was right and you lose 3 seconds. Fix them quickly in a row for more points."),box(btn("Start",go)));say(doc.brief,"")}
-function go(){$("card").hidden=true;$("sheet").inert=false;$("hint").hidden=false;on=true;found=wrong=combo=0;base=score;lastFix=0;secTick=99;mark=performance.now();if(innerWidth<821)scrollTo(0,0);else if($("doc").getBoundingClientRect().top<0)scrollTo(0,0);tone(520,.08);clearInterval(tick);tick=setInterval(loop,100);draw();say(["“The printer’s warm. Quick.”","“I’ve loaded the good paper.”","“No rush. Well, some rush.”"][lv%3])}
+function go(){$("card").hidden=true;$("card").parentNode.classList.remove("on");$("sheet").inert=false;$("hint").hidden=false;on=true;found=wrong=combo=0;base=score;lastFix=0;secTick=99;mark=performance.now();if(innerWidth<821)scrollTo(0,0);else if($("doc").getBoundingClientRect().top<0)scrollTo(0,0);tone(520,.08);clearInterval(tick);tick=setInterval(loop,100);draw();say(["“The printer’s warm. Quick.”","“I’ve loaded the good paper.”","“No rush. Well, some rush.”"][lv%3])}
 let base=0;
 function clear(){on=false;clearInterval(tick);$("hint").hidden=true;const s=Math.max(0,Math.floor(left)),b=s*10,st=1+(wrong===0)+(left>doc.time/3);$("doc").classList.remove("hurry");
  setTimeout(()=>{score+=b;$("pts").textContent=fmt(score);stars[lv]=st;win();$("gary").className="gary happy";side();
@@ -177,7 +178,7 @@ function lose(){on=false;clearInterval(tick);$("hint").hidden=true;print();const
 function side(){$("prog").hidden=false;$("docs").replaceChildren(...(mode==="story"?DOCS:[doc]).map((d,i)=>{const l=el("li",i===lv?"now":"");l.append(el("span","",d.label||"Today’s menu"),el("span","",stars[i]?"★".repeat(stars[i])+"☆".repeat(3-stars[i]):""));return l}))}
 function begin(m){mode=m;lv=0;score=0;stars=[];kev=0;$("pts").textContent="0";["intro","done"].forEach(i=>$(i).hidden=true);document.body.classList.remove("over");document.body.classList.add("playing");scrollTo(0,0);tone(1,.01);brief()}
 const link=s=>"https://pagelarkapp.com/gary"+(s?"?s="+s+(mode==="daily"?"&d="+dnum():""):"");
-function finish(){document.body.classList.remove("playing");document.body.classList.add("over");$("prog").hidden=true;$("done").hidden=false;$("card").hidden=true;
+function finish(){document.body.classList.remove("playing");document.body.classList.add("over");$("prog").hidden=true;$("done").hidden=false;$("card").hidden=true;$("card").parentNode.classList.remove("on");
  const st=stars.reduce((a,b)=>a+b,0),max=stars.length*3,day=mode==="daily";store.set("plays",store.get("plays",0)+1);
  $("end").textContent=day?"Today’s menu is safe":"Gary got the job";let p=day?"Gary writes a new one every day. He can’t help it.":"He starts on Monday, as a proofreader.";
  if(day){const y=new Date();y.setDate(y.getDate()-1);const k=store.get("streak",{d:0,n:0});if(k.d!==dnum()){k.n=k.d===dnum(y)?k.n+1:1;k.d=dnum();store.set("streak",k)}if(k.n>1)p+=" You’ve saved him "+k.n+" days in a row."}
