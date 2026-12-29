@@ -1,4 +1,4 @@
-@font-face{font-family:Serif4;src:url(img/serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Serif4;src:url(serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10131b);--ink:light-dark(#14203a,#eef2fb);--mute:light-dark(#4d5870,#a9b4cc);--line:light-dark(#dde3f0,#2a3142);--blue:#2b59c3;--soft:light-dark(#eaf0fd,#1a2236);--link:light-dark(#2450b5,#9dbbff)}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
