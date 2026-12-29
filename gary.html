@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop Gary! A free game about terrible typos</title>
+<meta name="description" content="Gary can’t spell, and he’s about to press print. Fix his menu, a wedding invitation and his CV before 500 copies come out. Free, no sign-up.">
+<link rel="canonical" href="https://pagelarkapp.com/gary"><link rel="icon" href="icon.png">
+<meta property="og:title" content="Stop Gary!"><meta property="og:description" content="He can’t spell, and he’s about to press print. Fix it before 500 copies come out.">
+<meta property="og:image" content="https://pagelarkapp.com/gary-share.jpg"><meta property="og:url" content="https://pagelarkapp.com/gary"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Serif4;src:url(serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light;--blue:#2b59c3;--deep:#1f4397;--ink:#14203a;--red:#c62828;--edit:#1767c9;--orange:#ff8a3d;--pale:#e3ebff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:#fff;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}a{color:#fff}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
+nav .home{display:flex;align-items:center;gap:9px;font:600 21px Serif4,Georgia,serif;margin-right:auto;text-decoration:none;padding:8px 0}nav img{display:block}
+nav .get{background:var(--orange);color:var(--ink);font-weight:700;text-decoration:none;border-radius:30px;padding:9px 18px;font-size:16px;white-space:nowrap}
+main{max-width:1120px;margin:auto;padding:22px max(5vw,18px) 60px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+h1,h2,h3{font-family:Serif4,Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,6.4vw,78px)}
+.side p{max-width:36ch;margin:.7em 0;font-size:20px;color:var(--pale)}
+.side .dare{color:var(--ink);background:#ffd9bf;border-radius:14px;padding:12px 16px;font-size:18px}
+.big{display:inline-block;border:0;background:var(--orange);color:var(--ink);font-weight:700;font-size:20px;line-height:1.25;padding:15px 30px;border-radius:40px;text-decoration:none;margin:6px 8px 6px 0}.big:hover{background:#ffa062}
+.plain{background:none;border:2px solid currentColor;border-radius:40px;padding:12px 24px;font-weight:600;margin:6px 8px 6px 0}.side .plain:hover{background:var(--deep)}
+.side .fine{font-size:15px}
+.docs{list-style:none;margin:26px 0 0;padding:0;max-width:380px}.docs li{display:flex;gap:12px;padding:10px 0;border-top:1px solid #6d8fe0;color:#b9cbf5}.docs .now{color:#fff;font-weight:700}.docs span:last-child{margin-left:auto;letter-spacing:2px}
+.score{font:600 clamp(60px,8vw,96px)/1 Serif4,Georgia,serif;letter-spacing:-.03em;margin:.14em 0 0;font-variant-numeric:tabular-nums}
+.stars{font-size:clamp(16px,4.7vw,25px);letter-spacing:1px;color:#ffc53d}
+.ad{background:#fff;color:var(--ink);border-radius:20px;padding:22px 24px 20px;margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:6px 18px;overflow:hidden}
+.ad h2{font-size:30px}.side .ad p{font-size:17px;color:#33415f;margin:.5em 0}.ad .shot{grid-row:1/3;grid-column:2;align-self:end;width:118px;margin-bottom:-20px;height:210px;object-fit:cover;object-position:top}
+.ad .big{font-size:18px;padding:13px 22px;margin:4px 0}.qr{grid-column:1/-1;display:flex;gap:14px;align-items:center;border-top:1px solid #dde3f0;padding-top:14px;margin-top:8px;font-size:15px}.qr svg{width:92px;height:92px;flex:none}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600;padding:6px 0}.shame{list-style:none;padding:0;margin:8px 0;columns:2;font-size:15px;color:var(--pale)}.shame li{padding:3px 0;break-inside:avoid}.shame .no{opacity:.55}
+.doc{background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 18px 50px #0b1f5566;position:relative;display:flex;flex-direction:column;min-height:min(680px,86vh)}
+.bar{position:sticky;top:0;z-index:4;background:var(--red);color:#fff;border-radius:18px 18px 0 0;font-variant-numeric:tabular-nums}
+.bar div{display:flex;align-items:center;gap:12px;padding:11px 18px}.file{font-weight:600;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pts{font-weight:700;white-space:nowrap}
+#mute{background:none;border:0;padding:4px;display:flex}#mute svg{width:22px;height:22px}
+.ink{background:#7d1616;height:26px;position:relative;overflow:hidden}.ink i{position:absolute;inset:0;background:#ffb27d;transform-origin:left;transition:transform .12s linear}.ink b{position:absolute;inset:0;font-size:14px;line-height:26px;text-align:center;color:var(--ink)}
+.printed .ink b{color:#fff}.hurry .ink i{background:#ffd400}.hurry .ink{animation:pulse .5s infinite alternate}@keyframes pulse{to{filter:brightness(1.25)}}
+.view{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.sheet{flex:1;padding:22px clamp(12px,3vw,32px) 24px;transition:filter .2s}
+.name{font:700 50px/1.05 Serif4,Georgia,serif;text-align:center;letter-spacing:-.03em;margin:0 0 .12em}.sub{text-align:center;margin:0 0 12px;color:#4d5870}
+.sheet h3{font-size:23px;color:var(--red);margin:14px 0 0;padding:0 8px}
+.line{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;background:none;border:1.5px dashed transparent;border-radius:6px;padding:5px 8px;font:500 19px/1.35 Serif4,Georgia,serif;min-height:38px;position:relative;margin-block:1px}
+.line .p{margin-left:auto;font-variant-numeric:tabular-nums}.line i{flex:1 1 10px;border-bottom:1.5px dotted #9aa6bd;min-width:10px}
+.solo .line,.line.mid{justify-content:center;text-align:center}
+.sheet:not([inert]) .line:hover{border-color:#9dbfe9}
+.line.ok{border-color:var(--edit);background:#eaf3fe;cursor:default}.line .fix{color:var(--edit);font-weight:700}.line.typing .fix{border-right:2px solid var(--edit)}
+.line.hint{border-color:var(--orange);background:#fff1e6}.line.missed{background:#fde8e8;border-color:var(--red)}.line.egg{background:#fff7d6}
+.line.no{animation:no .3s}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pen{position:absolute;right:6px;top:50%;translate:0 -50%;background:var(--edit);color:#fff;font:700 15px/1 system-ui,sans-serif;padding:7px 11px;border-radius:20px;animation:up .9s forwards;pointer-events:none;z-index:2;white-space:nowrap}.pen.bad{background:var(--red)}.pen.hot{background:var(--orange);color:var(--ink)}
+@keyframes up{0%{transform:scale(.6)}15%{transform:scale(1.15)}30%{transform:scale(1)}75%{opacity:1}100%{transform:translateY(-18px);opacity:0}}
+.d-wed .sheet{background:#fff5f8;box-shadow:inset 0 0 0 8px #fff,inset 0 0 0 10px #e2a5bb}.d-wed .name{color:#a3476b}
+.d-job .name{font:900 50px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.04em}.d-job .line,.d-cv .line{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px}
+.d-sorry .sheet{background:#fff3b8}.d-sorry .line.ok{background:#fffbe6}.d-cv .name,.d-cv .sub{text-align:left;padding-left:8px}
+.eject .sheet{animation:eject .8s cubic-bezier(.6,0,.9,.6) forwards}@keyframes eject{to{transform:translateY(-108%)}}
+.card{position:absolute;inset:0;z-index:3;background:#fff;padding:26px clamp(18px,4vw,38px);overflow:auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.card h2{font-size:clamp(30px,4vw,40px)}.card p{margin:.55em 0;font-size:18px;max-width:38ch}.card blockquote{margin:.5em 0;font:600 23px/1.3 Serif4,Georgia,serif;color:var(--red)}
+.card .plain{color:var(--ink)}.card .stars{font-size:38px;letter-spacing:3px;color:#e59a00}.card .tiny{font-size:15px;border-top:1px solid #dde3f0;padding-top:12px;margin-top:16px;color:#33415f}.card .tiny a{color:var(--edit);font-weight:600}
+.gary{position:sticky;bottom:0;z-index:4;background:var(--ink);color:#fff;border-radius:0 0 18px 18px;display:flex;align-items:center;gap:12px;padding:8px 14px;min-height:84px}
+.gary>svg{width:58px;height:64px;flex:none}.gary p{margin:0;flex:1;line-height:1.32}.gary button{background:none;border:1.5px solid #8b9bc0;border-radius:30px;padding:8px 14px;font-size:15px;line-height:1.2;white-space:nowrap}
+.gary.talk>svg{animation:talk .35s}@keyframes talk{40%{transform:translateY(-5px) rotate(-3deg)}}
+.face *{transform-box:fill-box;transform-origin:center}.brow{transition:transform .25s}.sweat{opacity:0}.happy .bl{transform:translateY(-1.5px) rotate(24deg)}.happy .br{transform:translateY(-1.5px) rotate(-24deg)}
+.panic .bl{transform:translateY(-2px) rotate(-16deg)}.panic .br{transform:translateY(-2px) rotate(16deg)}.panic .sweat{opacity:1;animation:drip .7s infinite}.panic .mouth{transform:scaleY(2.4)}@keyframes drip{to{transform:translateY(8px);opacity:0}}
+footer{max-width:1120px;margin:auto;padding:0 max(5vw,18px) 40px;font-size:15px;color:var(--pale)}
+@media(max-width:820px){main{grid-template-columns:1fr;padding-top:4px;gap:24px}
+ body.playing nav,body.playing .side,body.playing footer{display:none}body.playing main{padding:0}body.playing .doc{min-height:100vh;min-height:100dvh}body.playing .doc,body.playing .bar,body.playing .gary{border-radius:0}
+ .sheet{padding-top:16px}.name{font-size:42px}.d-job .name{font-size:42px}.line{font-size:18px;min-height:37px;padding-block:4px}.sheet h3{font-size:21px;margin-top:10px}.over .doc{display:none}.qr{display:none}.shame{columns:1}}
+@media(max-width:400px){.ad{grid-template-columns:minmax(0,1fr) 92px}.ad .shot{width:92px;height:164px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><a class="home" href="./"><img src="icon.png" width="32" height="32" alt="">Pagelark</a><a class="get" href="https://play.google.com/store/apps/details?id=io.github.a14049436_cyber.pagelark&amp;referrer=utm_source%3Dpagelarkapp%26utm_medium%3Dsite%26utm_campaign%3Dnav">Get the app</a></nav>
+<main>
+<div class="side">
+ <section id="intro"><h1>Stop Gary!</h1>
+  <p>Gary runs a restaurant. Gary can’t spell. Gary is about to print 500 copies.</p><p>Tap every line he got wrong before the printer starts.</p>
+  <p class="dare" id="dare" hidden></p>
+  <button class="big" id="start">Help Gary</button><button class="plain" id="daily">Today’s menu</button>
+  <p class="fine" id="back" hidden></p>
+  <p class="fine">From the maker of <a href="./">Pagelark</a>, the Android app that fixes real PDFs. Gary doesn’t have it.</p></section>
+ <section id="prog" hidden><h1>Stop Gary!</h1><ol class="docs" id="docs"></ol></section>
+ <section id="done" hidden tabindex="-1"><h1 id="end"></h1><p id="endp"></p><div class="score" id="total"></div><div class="stars" id="allstars"></div><p id="rank"></p>
+  <button class="big" id="share">Challenge a friend</button><button class="plain" id="again">Play again</button><button class="plain" id="other"></button><p class="fine" id="copied" role="status"></p>
+  <div class="ad"><div><h2>Know a Gary?</h2><p>Fix his files for real. Pagelark edits PDF, Word, Excel and PowerPoint on your Android phone: tap the line, type, save.</p><p>Normal editing is free. No ads, no account, no subscription.</p></div>
+   <img class="shot" src="edit-pdf.webp" width="620" height="1091" loading="lazy" alt="A PDF open for editing in Pagelark"><div><a class="big" href="https://play.google.com/store/apps/details?id=io.github.a14049436_cyber.pagelark&amp;referrer=utm_source%3Dpagelarkapp%26utm_medium%3Dsite%26utm_campaign%3Dend">Get Pagelark on Google Play</a></div>
+   <div class="qr"><svg role="img" aria-label="Code that opens Pagelark on Google Play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#14203a" d="M2 2.5h7m1 0h4m1 0h3m2 0h1m3 0h7m-29 1h1m5 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h4m3 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m3 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h4m1 0h2m2 0h2m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h3m4 0h2m-20 1h1m1 0h1m3 0h2m1 0h1m3 0h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m-28 1h1m5 0h4m8 0h2m1 0h2m3 0h2m-29 1h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h3m3 0h2m3 0h3m1 0h1m-27 1h3m6 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m-25 1h1m1 0h1m2 0h4m1 0h1m1 0h4m3 0h1m1 0h2m4 0h1m-28 1h4m2 0h2m1 0h1m1 0h5m2 0h1m2 0h2m3 0h2m-27 1h1m2 0h2m3 0h2m3 0h1m1 0h1m1 0h4m5 0h1m-29 1h1m4 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1m1 0h1m-24 1h2m1 0h1m1 0h2m3 0h2m1 0h1m2 0h1m2 0h1m2 0h2m4 0h1m-28 1h1m3 0h1m1 0h3m5 0h2m1 0h6m2 0h3m-29 1h2m1 0h1m1 0h2m3 0h1m2 0h3m1 0h1m1 0h4m1 0h2m2 0h1m-25 1h2m1 0h1m1 0h1m1 0h2m1 0h1m7 0h1m-23 1h4m1 0h2m4 0h1m1 0h4m1 0h8m1 0h1m-20 1h2m1 0h10m3 0h3m1 0h1m-29 1h7m1 0h2m1 0h2m2 0h1m4 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m5 0h2m1 0h2m1 0h3m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h2m2 0h7m1 0h2m-29 1h1m1 0h3m1 0h1m3 0h2m3 0h2m2 0h1m1 0h1m2 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m3 0h3m2 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m6 0h1m3 0h1m1 0h1m2 0h1m-26 1h7m1 0h5m1 0h1m3 0h1m1 0h1m2 0h2m3 0h1"/></svg><span>On a computer? Scan this with an Android phone. It opens Pagelark on Google Play.</span></div></div>
+  <details><summary id="caught"></summary><ul class="shame" id="shame"></ul></details></section>
+</div>
+<div class="doc" id="doc">
+ <div class="bar"><div><span class="file" id="file">Menu_FINAL_final3.pdf</span><span id="pts" aria-label="Score">0</span><button id="mute" aria-label="Sound"></button></div><div class="ink" style="padding:0"><i id="inkbar"></i><b id="left">Printer warming up</b></div></div>
+ <div class="view"><div class="sheet" id="sheet" inert></div><div class="card" id="card" hidden></div></div>
+ <div class="gary" id="gary"><svg class="face" viewBox="0 0 52 58" aria-hidden="true"><path fill="#fff" d="M11 21V13a8 8 0 0 1 5-11 12 12 0 0 1 20 0 8 8 0 0 1 5 11v8z"/><path fill="#d6e0f5" d="M11 17h30v5H11z"/><path fill="#f3b98f" d="M10 22h32v15a16 16 0 0 1-32 0z"/><circle cx="19.5" cy="31" r="2.2" fill="#14203a"/><circle cx="32.5" cy="31" r="2.2" fill="#14203a"/><path class="brow bl" d="M15.500 27l7-2.500" stroke="#5a3320" stroke-width="2.4" stroke-linecap="round"/><path class="brow br" d="M36.500 27l-7-2.500" stroke="#5a3320" stroke-width="2.4" stroke-linecap="round"/><path fill="#5a3320" d="M26 38c-3-3.500-9-2.500-13 2 5 2.500 10 2.300 13 0 3 2.300 8 2.500 13 0-4-4.500-10-5.500-13-2z"/><path fill="#e59b6d" d="M23.500 33h5l1.300 4.500h-7.600z"/><path class="mouth" d="M22 45q4 2.500 8 0" stroke="#8a4b32" stroke-width="2" fill="none" stroke-linecap="round"/><path class="sweat" fill="#7cc4ff" d="M45 26c2 3 3 4.500 3 6a3 3 0 0 1-6 0c0-1.500 1-3 3-6z"/></svg><p id="says" aria-live="polite">“It’s a good menu. I checked it twice.”</p><button id="hint" hidden>Ask Kevin<br>(5 seconds)</button></div>
+</div>
+</main>
+<footer>Gary, Kevin and all of this spelling are made up. No sign-up and no tracking. Your scores are saved only in your own browser.</footer>
+<script>
+(()=>{
+/* [line, right word, wrong word, Gary's excuse, best joke?]   egg:[line, reply] = correct but strange, and safe to tap */
+const MENU={
+Starters:[["Crispy fried chicken","chicken","children","“The children can go home now.”",1,"9.50"],["Soup of the day","Soup","Soap","“That explains the bubbles.”",0,"6.00"],["Garlic bread","bread","beard","“Nobody ever finished that one.”",0,"5.00"],["Smoked salmon on toast","salmon","Simon","“Simon says thank you.”",1,"11.00"],["Buffalo chicken wings","wings","wigs","“I did wonder about the hair.”",0,"8.50"],["Potato wedges","wedges","wedgies","“Customers did leave uncomfortable.”",0,"6.50"],["Caesar salad","Caesar","Geezer","“My uncle was flattered.”",0,"8.00"],["Prawn cocktail","Prawn","Pawn","“Chess players loved it.”",0,"9.00"]],
+Mains:[["Spaghetti with meatballs","meatballs","mothballs","“It did keep the moths away.”",1,"14.00"],["Classic beef burger","burger","burglar","“He took the fries as well.”",1,"13.00"],["Vegetarian lasagne","Vegetarian","Veterinarian","“The vet has been told.”",1,"13.50"],["Sausage and mash with gravy","gravy","gravel","“So that’s why it was crunchy.”",1,"14.00"],["Green curry with rice","rice","mice","“Please don’t tell the inspector.”",1,"13.00"],["Fish and chips","chips","ships","“The portions were enormous.”",0,"14.50"],["Slow-cooked lamb","lamb","lamp","“It was a very light meal.”",0,"17.00"],["Roast duck with orange","duck","duke","“The palace has stopped calling.”",0,"18.00"],["Mussels in white wine","Mussels","Muscles","“The gym next door will be sad.”",0,"16.00"],["Grilled sea bass","bass","boss","“He’s back at his desk.”",0,"17.50"]],
+Desserts:[["Apple pie with custard","custard","mustard","“Three people ordered seconds.”",1,"7.00"],["Carrot cake","Carrot","Parrot","“He kept repeating the order.”",1,"6.50"],["Banana split","split","spit","“We’ve changed the spoons.”",1,"7.50"],["Chocolate mousse","mousse","moose","“It didn’t fit in the fridge.”",0,"7.00"],["Strawberry cheesecake","cheesecake","cheesequake","“It was only a small one.”",0,"7.50"],["Vanilla ice cream","cream","scream","“That was the brain freeze.”",0,"5.00"]],
+Drinks:[["Iced coffee","coffee","coffin","“It was a stiff drink.”",1,"5.00"],["Sparkling water","water","waiter","“Kevin will miss the attention.”",1,"3.50"],["Pot of tea for two","tea","tears","“It was a quiet table.”",0,"5.50"],["Fresh lime soda","lime","slime","“It was meant to be green.”",0,"4.50"]]};
+const HEAD=["Fine dining since Tuesday","dining","dying","“Reviews should improve.”",1];
+const FOOT=[["Please pay at the counter","pay","pray","“Some people did both.”",1],["Tell us about any allergies","allergies","alligators","“We only ever had the one.”",1],["We take cash and cards","cards","crabs","“The till was full of them.”",0],["All our eggs are free range","range","rage","“They were very angry eggs.”",0]];
+const EGG={Starters:[["Welsh rarebit","“That’s real. It’s posh cheese on toast.”","8.00"],["Devilled eggs","“Those are real. They just look evil.”","6.50"]],Mains:[["Toad in the hole","“That’s real. No toads. We checked.”","13.00"],["Bubble and squeak","“That’s real. The squeak is free.”","11.00"]],Desserts:[["Mud pie","“That’s real. It’s chocolate. I hope.”","7.00"],["Eton mess","“That’s real. It’s meant to look like that.”","7.50"]]};
+const DOCS=[
+{id:"menu",file:"Menu_FINAL_final3.pdf",label:"The menu",menu:[3,4,3,2,1],bad:5,time:42,head:"The menu",brief:"“It’s a good menu. I checked it twice.”",won:"The menu is saved",ad:"Real menu, real typo?",fail:"The police would like a word with Gary."},
+{id:"wed",file:"Wedding_invite_v9_REAL.pdf",label:"The wedding invitation",name:"Sandra and Dave",sub:"are getting married",solo:1,n:11,bad:6,time:40,head:"The wedding invitation",brief:"“My cousin’s getting married. I said I’d do the invitations. She cried. Happy tears, I think.”",won:"The wedding is back on",ad:"Wrong time on an invitation?",fail:"Sandra has seen it. Sandra is driving over.",
+ l:[["You are invited to the wedding","wedding","welding","“Everyone did bring a mask.”",1],["Together with their parents","parents","parrots","“The parrots gave a lovely speech.”",1],["Ceremony in the garden","garden","garbage","“It did smell a bit.”",1],["The bride arrives at 2 pm","bride","bribe","“Nobody saw anything.”",1],["Children are welcome","Children","Chickens","“They ate the confetti.”",0],["Dress code: black tie","tie","eye","“Two uncles came prepared.”",1],["Join us for a champagne toast","toast","toad","“He was very bubbly.”",0],["Cake served at 4 pm","Cake","Snake","“It bit the best man.”",1],["Drinks and dancing until late","dancing","dangling","“Uncle Pete is still up there.”",0],["No gifts, please","gifts","guests","“That explains the empty chairs.”",1],["Please reply by Friday","reply","repent","“My aunt went very quiet.”",1],["Love is in the air","air","hair","“The barber said the same.”",0]],
+ e:[["Carriages at midnight","“That’s real. It means go home.”"],["Uncle Pete may not sing","“That’s correct. We voted.”"]]},
+{id:"job",file:"HELP_wanted_urgent.pdf",label:"The job advert",name:"Help wanted",sub:"at Gary’s",n:11,bad:6,time:38,head:"The job advert",brief:"“Kevin has left. I need a new Kevin.”",won:"Gary can hire someone",ad:"Notice going up on the wall?",fail:"Forty people have applied. Most brought trombones.",
+ l:[["We are hiring a waiter","hiring","firing","“Kevin saw that one first.”",1],["Must be good with people","people","pigeons","“One man brought his own.”",1],["No experience needed","experience","exorcism","“Not since the spring.”",1],["Clean uniform provided","uniform","unicorn","“We had nine hundred applicants.”",1],["Must have own transport","transport","trombone","“The interviews were very loud.”",1],["You will join a small team","team","tomb","“It’s cosy. And dark.”",1],["Some heavy lifting","lifting","limping","“By Friday, yes.”",0],["Free meals every shift","meals","eels","“They get everywhere.”",1],["Paid weekly","weekly","weakly","“No, that one was honest.”",0],["Start on Monday","Monday","monkey","“The monkey has complained.”",0],["Bring two references","references","reindeer","“One still lives in the kitchen.”",1],["Send your CV to Gary","CV","sieve","“I own forty sieves now.”",1],["Or ask for me at the bar","bar","bear","“He’s not good with names.”",0]],
+ e:[["Perks include pickles","“That’s correct. Everyone gets pickles.”"],["Must not be Kevin","“That’s correct. He keeps applying.”"]]},
+{id:"sorry",file:"Sorry_everyone(2).pdf",label:"The apology",name:"We are sorry",sub:"A notice from Gary",solo:1,n:12,bad:7,time:40,head:"The apology",brief:"“Some things happened. I’ve written a notice for the window.”",won:"The apology makes sense",ad:"Sign for the shop window?",fail:"Gary now has to apologise for the apology.",
+ l:[["We are closed for cleaning","cleaning","cloning","“There are two of me now.”",1],["There was a small fire","fire","choir","“They only know one song.”",1],["Nobody was hurt","hurt","Kurt","“Kurt was quite upset.”",1],["The health inspector came","inspector","spectre","“He gave us two stars and vanished.”",1],["The fish was not fresh","fresh","French","“It never said it was.”",1],["The chef has been trained","trained","drained","“He feels much lighter.”",0],["We have washed the floors","floors","flutes","“Nobody asked. But they gleam.”",0],["We apologise for the delay","delay","decay","“It was mostly the fish.”",1],["Refunds are available","available","avocado","“One each. That’s the policy.”",1],["Thank you for your patience","patience","patients","“The hospital wants them back.”",0],["We value your custom","custom","costume","“Especially the pirate.”",0],["Please accept our apologies","apologies","apostrophes","“We had loads left over.”",0],["We reopen on Friday","reopen","reoffend","“My lawyer spotted that one.”",1],["Kind regards, Gary","regards","lizards","“They are kind, though.”",1]],
+ e:[["The soup has been spoken to","“That’s correct. We had words.”"],["Kevin was not involved","“That’s correct. He made me add that.”"]]},
+{id:"cv",file:"Gary_CV_please_hire.pdf",label:"Gary’s CV",name:"Gary",sub:"Looking for a fresh start",n:13,bad:8,time:42,head:"Gary’s CV",brief:"“I’ve been thinking about a career change.”",won:"The CV is perfect",ad:"Does your own CV mention otters?",fail:"Gary has been offered a job. At the zoo.",
+ l:[["I am a hard worker","worker","wicker","“I was a basket for years.”",0],["Ten years in catering","catering","captivity","“It felt the same.”",1],["Two years as head chef","head","dead","“It was a quiet kitchen.”",1],["Fluent in English","Fluent","Flatulent","“Also in French.”",1],["Strong leadership skills","skills","skulls","“I keep them in the office.”",1],["Great attention to detail","detail","dental","“My teeth are perfect.”",0],["I work well with others","others","otters","“They’re very punctual.”",1],["I enjoy meeting people","meeting","eating","“MEETING. I said MEETING.”",1],["Good with spreadsheets","spreadsheets","spreadsheep","“They never stay in their rows.”",1],["Clean driving licence","licence","lettuce","“You need one for salads.”",1],["My strength is honesty","honesty","hornets","“They’re also my weakness.”",1],["I left on good terms","terms","germs","“The inspector disagrees.”",0],["Hobbies: reading","reading","bleating","“The sheep started it.”",0],["References on request","request","regret","“Theirs, mostly.”",0]],
+ e:[["Weaknesses: soup","“That’s correct. I can’t be near it.”"],["Curriculum vitae","“That’s real. It’s Latin for please.”"]]}];
+const DAILY={id:"menu",file:"Menu_@_FINAL.pdf",menu:[5,6,5,4,3],bad:10,time:75,head:"Today’s menu",brief:"“I wrote a new one this morning. I feel good about it.”",won:"Today’s menu is safe",ad:"Real menu, real typo?",fail:"The police would like another word with Gary."};
+const NO=["“Hey, that one was right!”","“I spelled that myself. Correctly.”","“Leave that alone. It’s my best line.”","“That’s how it’s spelled. I asked Kevin.”","“Now you’re just being hurtful.”"];
+const KEVIN=["Kevin: “That one. Obviously.”","Kevin: “I don’t even work here any more.”","Kevin: “There. Can I go home?”","Kevin: “Read it out loud, Gary.”","Kevin: “I’m telling my mum about this.”"];
+const PANIC=["“My finger is on the button.”","“The printer is making the noise!”","“I’m sure the rest is fine.”"];
+const COMBO=["","","Nice","Sharp","Gary is scared","Are you a teacher?"];
+const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,q=new URLSearchParams(location.search);
+const num=(k,m)=>/^\d{1,8}$/.test(q.get(k)||"")&&+q.get(k)<=m?+q.get(k):0;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("gary."+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("gary."+k,JSON.stringify(v))}catch(e){}}};
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const dnum=(d=new Date())=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),fmt=n=>n.toLocaleString("en");
+const ALL=[HEAD,...Object.values(MENU).flat(),...FOOT,...DOCS.flatMap(d=>d.l||[])],bad=x=>x[0].replace(x[1],x[2]);
+let mode="story",lv=0,score=0,stars=[],doc,rows=[],on=false,left=0,mark=0,tick,combo=0,lastFix=0,wrong=0,found=0,lastSay=0,secTick=99,kev=0,seen=new Set(store.get("seen",[])),dare=num("s",999999),mute=store.get("mute",false),ac;
+/* sound */
+function tone(f,t=.09,type="triangle",v=.05,at=0){if(mute)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.state==="suspended")ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+t);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+t)}catch(e){}}
+const good=c=>[0,4,7].forEach((n,i)=>tone(440*2**((n+c*2)/12),.12,"triangle",.05,i*.045)),buzz=()=>{tone(130,.2,"sawtooth",.04);navigator.vibrate&&navigator.vibrate(40)},win=()=>[0,4,7,12].forEach((n,i)=>tone(523*2**(n/12),.18,"triangle",.05,i*.09)),print=()=>{for(let i=0;i<12;i++)tone(i%2?190:240,.06,"square",.025,i*.07)};
+const drawMute=()=>{$("mute").innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#fff" d="M4 9v6h4l5 4V5L8 9z"/>'+(mute?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/>')+"</svg>";$("mute").setAttribute("aria-label",mute?"Turn sound on":"Turn sound off")};
+const say=(s,m)=>{$("says").textContent=s;lastSay=performance.now();const g=$("gary");g.classList.remove("talk");void g.offsetWidth;g.classList.add("talk");if(m!=null)g.className="gary talk "+m};
+/* build a document */
+function lay(d,seed,first){
+ const r=rng(seed),mix=a=>a.map(x=>[r()-(first&&x[4]?1:0),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),sh=$("sheet");sh.replaceChildren();sh.className="sheet"+(d.solo?" solo":"");rows=[];$("doc").className="doc d-"+d.id;
+ const badSet=new Set();
+ const add=(x,to,mid,egg)=>{const b=el("button","line"+(mid?" mid":""));b.type="button";const t=el("span"),isBad=!egg&&badSet.has(x);
+  if(isBad){const i=x[0].indexOf(x[1]);t.append(x[0].slice(0,i),el("span","w",x[2]),x[0].slice(i+x[1].length))}else t.textContent=x[0];
+  b.append(t);const pr=egg?x[2]:x[5];if(pr)b.append(el("i"),el("span","p",pr));const o={b,x,bad:isBad,egg,done:false};b.onclick=()=>tap(o);rows.push(o);to.append(b)};
+ if(d.menu){const c={},S=Object.keys(MENU),et=S[Math.floor(r()*3)];S.forEach((s,i)=>c[s]=mix(MENU[s]).slice(0,d.menu[i]));const ft=mix(FOOT).slice(0,d.menu[4]);
+  mix([HEAD,...S.flatMap(s=>c[s]),...ft]).slice(0,d.bad).forEach(x=>badSet.add(x));
+  sh.append(el("p","name","Gary’s"));add(HEAD,sh,1);for(const s of S){sh.append(el("h3","",s));const at=s===et?Math.floor(r()*c[s].length):-1;c[s].forEach((x,i)=>{if(i===at)add(EGG[s][Math.floor(r()*2)],sh,0,1);add(x,sh)})}ft.forEach(x=>add(x,sh,1))}
+ else{const keep=new Set(mix(d.l).slice(0,d.n)),L=d.l.filter(x=>keep.has(x));mix(L).slice(0,d.bad).forEach(x=>badSet.add(x));sh.append(el("p","name",d.name),el("p","sub",d.sub));const at=2+Math.floor(r()*(L.length-3)),eg=d.e[Math.floor(r()*d.e.length)];L.forEach((x,i)=>{if(i===at)add(eg,sh,0,1);add(x,sh)})}
+}
+const lines=()=>$("sheet");
+function pop(o,s,c){const p=el("span","pen "+(c||""),s);o.b.append(p);setTimeout(()=>p.remove(),900)}
+function tap(o){if(!on||o.done)return;const now=performance.now();
+ if(o.bad){o.done=true;found++;combo=now-lastFix<5000?Math.min(5,combo+1):1;lastFix=now;const p=100*combo;score+=p;$("pts").textContent=fmt(score);seen.add(bad(o.x));store.set("seen",[...seen]);
+  o.b.classList.remove("hint");o.b.classList.add("ok");type(o);pop(o,"+"+p+(COMBO[combo]?" "+COMBO[combo]:""),combo>2?"hot":"");good(combo);say(o.x[3],"");if(found===doc.bad)clear()}
+ else if(o.egg){o.done=true;score+=50;$("pts").textContent=fmt(score);o.b.classList.add("egg");pop(o,"+50 for asking","hot");tone(660,.15);say(o.x[1])}
+ else{wrong++;combo=0;left-=3;buzz();pop(o,"−3 seconds","bad");o.b.classList.remove("no");void o.b.offsetWidth;o.b.classList.add("no");say(NO[wrong%NO.length]);draw()}}
+function type(o){const w=o.b.querySelector(".w"),to=o.x[1];w.className="fix";if(calm){w.textContent=to;return}let s=o.x[2];o.b.classList.add("typing");
+ const id=setInterval(()=>{s=to.startsWith(s)?to.slice(0,s.length+1):s.slice(0,-1);w.textContent=s;if(s===to){clearInterval(id);setTimeout(()=>o.b.classList.remove("typing"),250)}},34)}
+function draw(){const s=Math.max(0,left);$("inkbar").style.transform="scaleX("+s/doc.time+")";$("left").textContent=on||s?"Printing in "+Math.ceil(s):"Printing";$("doc").classList.toggle("hurry",on&&s<=8);$("doc").classList.toggle("printed",!on&&!s)}
+function loop(){const n=performance.now();if(on&&!document.hidden){left-=(n-mark)/1000;const c=Math.ceil(left);if(c<=8&&c<secTick&&c>0){secTick=c;tone(c%2?880:700,.04,"square",.025);if(c===8||n-lastSay>3200)say(PANIC[c%3],"panic");else $("gary").classList.add("panic")}if(left<=0){left=0;lose()}draw()}mark=n}
+/* cards */
+function card(...k){const c=$("card");c.replaceChildren(...k);c.hidden=false;c.scrollTop=0;$("sheet").inert=true;$("hint").hidden=true;const b=c.querySelector("button");b&&b.focus({preventScroll:true})}
+const btn=(t,f,c="big")=>{const b=el("button",c,t);b.type="button";b.onclick=f;return b},box=(...k)=>{const d=el("div");d.append(...k);return d};
+const plug=d=>{const p=el("p","tiny",d.ad+" "),a=el("a","","Fix it on your phone with Pagelark");a.href="https://play.google.com/store/apps/details?id=io.github.a14049436_cyber.pagelark&referrer=utm_source%3Dpagelarkapp%26utm_medium%3Dsite%26utm_campaign%3Dcard";p.append(a);return p};
+function brief(){doc=mode==="story"?DOCS[lv]:{...DAILY,file:DAILY.file.replace("@",new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"}).replace(" ","_"))};
+ const plays=store.get("plays",0),seed=mode==="daily"?dnum():Math.floor(Math.random()*1e9);lay(doc,seed,mode==="story"&&plays===0);$("file").textContent=doc.file;left=doc.time;on=false;$("doc").classList.remove("hurry");$("inkbar").style.transform="scaleX(1)";$("left").textContent="Printer warming up";side();
+ card(el("h2","",doc.head),el("p","",doc.bad+" lines are wrong. You have "+doc.time+" seconds."),el("p","",lv||mode==="daily"?"Fix them quickly in a row for more points.":"Tap a line that was right and you lose 3 seconds. Fix them quickly in a row for more points."),box(btn("Start",go)));say(doc.brief,"")}
+function go(){$("card").hidden=true;$("sheet").inert=false;$("hint").hidden=false;on=true;found=wrong=combo=0;base=score;lastFix=0;secTick=99;mark=performance.now();if(innerWidth<821)scrollTo(0,0);else if($("doc").getBoundingClientRect().top<0)scrollTo(0,0);tone(520,.08);clearInterval(tick);tick=setInterval(loop,100);draw();say(["“The printer’s warm. Quick.”","“I’ve loaded the good paper.”","“No rush. Well, some rush.”"][lv%3])}
+let base=0;
+function clear(){on=false;clearInterval(tick);$("hint").hidden=true;const s=Math.max(0,Math.floor(left)),b=s*10,st=1+(wrong===0)+(left>doc.time/3);$("doc").classList.remove("hurry");
+ setTimeout(()=>{score+=b;$("pts").textContent=fmt(score);stars[lv]=st;win();$("gary").className="gary happy";side();
+  const bt=mode==="daily"||lv===4?btn(mode==="daily"?"See your score":"Send the CV",finish):btn("Next: "+DOCS[lv+1].label.toLowerCase().replace("gary","Gary"),()=>{lv++;brief()});
+  const a=el("div","stars","★".repeat(st)+"☆".repeat(3-st));a.setAttribute("aria-label",st+" of 3 stars");card(a,el("h2","",doc.won),el("p","","+"+b+" points for the "+s+(s===1?" second":" seconds")+" left. "+(wrong?"You also “fixed” "+wrong+(wrong===1?" line that was":" lines that were")+" already right.":"No wrong taps. Gary is impressed and a bit hurt.")),box(bt),plug(doc))},calm?500:1500)}
+function lose(){on=false;clearInterval(tick);$("hint").hidden=true;print();const miss=rows.filter(o=>o.bad&&!o.done);miss.forEach(o=>o.b.classList.add("missed"));$("sheet").inert=true;say("“Done! 500 copies. They look great.”","happy");const m=bad(miss[0].x);score=base;
+ setTimeout(()=>$("doc").classList.add("eject"),calm?0:900);
+ setTimeout(()=>{$("doc").classList.remove("eject","hurry");$("pts").textContent=fmt(score);card(el("h2","","Gary pressed print"),el("p","","500 copies now say:"),el("blockquote","",m),el("p","",(miss.length>1?"And "+(miss.length-1)+" more like it. ":"")+doc.fail),box(btn("Unjam the printer and retry",()=>brief()),btn("Confess to a friend",()=>send("This is my fault. Gary just printed 500 copies that say “"+m+"”. Can you do better?",link(0)),"plain")),plug(doc))},calm?600:1900)}
+function side(){$("prog").hidden=false;$("docs").replaceChildren(...(mode==="story"?DOCS:[doc]).map((d,i)=>{const l=el("li",i===lv?"now":"");l.append(el("span","",d.label||"Today’s menu"),el("span","",stars[i]?"★".repeat(stars[i])+"☆".repeat(3-stars[i]):""));return l}))}
+function begin(m){mode=m;lv=0;score=0;stars=[];kev=0;$("pts").textContent="0";["intro","done"].forEach(i=>$(i).hidden=true);document.body.classList.remove("over");document.body.classList.add("playing");scrollTo(0,0);tone(1,.01);brief()}
+const link=s=>"https://pagelarkapp.com/gary"+(s?"?s="+s+(mode==="daily"?"&d="+dnum():""):"");
+function finish(){document.body.classList.remove("playing");document.body.classList.add("over");$("prog").hidden=true;$("done").hidden=false;$("card").hidden=true;
+ const st=stars.reduce((a,b)=>a+b,0),max=stars.length*3,day=mode==="daily";store.set("plays",store.get("plays",0)+1);
+ $("end").textContent=day?"Today’s menu is safe":"Gary got the job";let p=day?"Gary writes a new one every day. He can’t help it.":"He starts on Monday, as a proofreader.";
+ if(day){const y=new Date();y.setDate(y.getDate()-1);const k=store.get("streak",{d:0,n:0});if(k.d!==dnum()){k.n=k.d===dnum(y)?k.n+1:1;k.d=dnum();store.set("streak",k)}if(k.n>1)p+=" You’ve saved him "+k.n+" days in a row."}
+ $("endp").textContent=p;$("total").textContent=fmt(score);$("allstars").textContent="★".repeat(st)+"☆".repeat(max-st);$("allstars").setAttribute("aria-label",st+" of "+max+" stars");
+ const kb=day?"bestday":"best",best=store.get(kb,0);if(score>best)store.set(kb,score);const f=st/max;
+ let m=f===1?"A perfect score. Gary has named a sandwich after you.":f>.75?"Gary owes you lunch. Not from his place.":f>.45?"Gary says you’re “nearly as good as me”.":"Gary feels you two are very alike.";
+ if(dare)m+=score>dare?" You beat your friend by "+fmt(score-dare)+" points.":score===dare?" That’s a tie with your friend.":" Your friend is "+fmt(dare-score)+" points ahead.";else if(best&&score>best)m+=" That’s your best score yet.";else if(best>score)m+=" Your best is "+fmt(best)+".";
+ $("rank").textContent=m;$("other").textContent=day?"Play the story":"Today’s menu";$("again").textContent="Play again";const names=ALL.map(bad),got=names.filter(n=>seen.has(n)).length;$("caught").textContent="You’ve caught "+got+" of Gary’s "+names.length+" mistakes";$("shame").replaceChildren(...names.map(n=>el("li",seen.has(n)?"":"no",seen.has(n)?n:"Not found yet")));
+ say("“I’d have spotted those myself. Eventually.”","happy");win();scrollTo(0,0);$("done").focus({preventScroll:true})}
+async function send(text,url){if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(text+" "+url);$("copied").textContent="Copied. Now paste it to a friend.";if(!$("card").hidden)say("Copied. Now paste it to a friend.")}catch(e){prompt("Copy this and send it to a friend:",text+" "+url)}}
+$("share").onclick=()=>send(mode==="daily"?"I saved Gary’s menu today: "+fmt(score)+" points "+$("allstars").textContent+". Can you beat me?":"I stopped Gary from printing five terrible documents. "+fmt(score)+" points. Can you beat me?",link(score));
+$("start").onclick=()=>begin("story");$("daily").onclick=()=>begin("daily");$("again").onclick=()=>begin(mode);$("other").onclick=()=>begin(mode==="daily"?"story":"daily");
+$("hint").onclick=()=>{const o=rows.find(x=>x.bad&&!x.done);if(!on||!o)return;if(!o.b.classList.contains("hint")){left-=5;o.b.classList.add("hint");say(KEVIN[kev++%KEVIN.length]);draw()}o.b.scrollIntoView({block:"center",behavior:calm?"auto":"smooth"})};
+$("mute").onclick=()=>{mute=!mute;store.set("mute",mute);drawMute();tone(600)};
+document.addEventListener("visibilitychange",()=>mark=performance.now());
+drawMute();const dd=num("d",99999999);
+if(dare&&dd&&dd!==dnum()){dare=0;$("dare").textContent="That menu was from another day, but Gary has already written a new one.";$("dare").hidden=false}
+else if(dare){$("dare").textContent="Your friend scored "+fmt(dare)+(dd?" on today’s menu":"")+". Gary says you’ll never beat that.";$("dare").hidden=false;if(dd){$("daily").className="big";$("start").className="plain";$("daily").after($("start"))}}
+const k0=store.get("streak",{d:0,n:0}),yd=new Date();yd.setDate(yd.getDate()-1);if(k0.d===dnum(yd)){$("back").textContent="You’ve saved Gary "+k0.n+(k0.n===1?" day":" days")+" in a row. Today’s menu is waiting.";$("back").hidden=false}
+doc=DOCS[0];lay(doc,7,true);$("sheet").style.filter="blur(6px)";const un=()=>$("sheet").style.filter="";["start","daily"].forEach(i=>$(i).addEventListener("click",un));
+if(/^(daily|story)$/.test(q.get("go")||"")){un();begin(q.get("go"))}
+})();
+</script></body></html>
