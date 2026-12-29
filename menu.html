@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The worst menu in the world: a free typo game</title>
+<meta name="description" content="Gary typed his own restaurant menu. Ten lines are wrong. Find them all before he prints 500 copies. Free, no sign-up.">
+<link rel="canonical" href="https://pagelarkapp.com/menu"><link rel="icon" href="icon.png">
+<meta property="og:title" content="The worst menu in the world"><meta property="og:description" content="Gary typed his own menu. Ten lines are wrong. Find them before he prints 500 copies.">
+<meta property="og:image" content="https://pagelarkapp.com/menu-share.jpg"><meta property="og:url" content="https://pagelarkapp.com/menu"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Serif4;src:url(serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light;--blue:#2b59c3;--deep:#1f4397;--ink:#14203a;--red:#c62828;--edit:#1767c9;--orange:#ff8a3d;--pale:#e3ebff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:#fff;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}a{color:#fff}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+nav{display:flex;align-items:center;gap:22px;padding:12px max(5vw,18px)}
+nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
+nav .home{display:flex;align-items:center;gap:9px;font:600 21px Serif4,Georgia,serif;margin-right:auto}nav img{display:block}
+main{max-width:1120px;margin:auto;padding:22px max(5vw,18px) 60px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.side{position:sticky;top:24px}
+h1,h2{font-family:Serif4,Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.2vw,62px)}
+.side p{max-width:36ch;margin:.8em 0;font-size:20px;color:var(--pale)}
+.side .dare{color:var(--ink);background:#ffd9bf;border-radius:14px;padding:12px 16px;font-size:18px}
+.big{display:inline-block;border:0;background:var(--orange);color:var(--ink);font-weight:700;font-size:20px;padding:15px 32px;border-radius:40px;text-decoration:none;margin:6px 8px 6px 0}
+.big:hover{background:#ffa062}
+.plain{background:none;border:2px solid #a9c0f5;border-radius:40px;padding:12px 24px;font-weight:600;margin:6px 0}.plain:hover{background:var(--deep)}
+.time{font:600 clamp(64px,9vw,104px)/1 Serif4,Georgia,serif;letter-spacing:-.03em;margin:.12em 0 .08em;font-variant-numeric:tabular-nums}
+.time small{font-size:.34em;letter-spacing:0;margin-left:.18em}
+.real{border-top:1px solid #6d8fe0;margin-top:26px;padding-top:18px}.real h2{font-size:27px}.real p{font-size:17px}
+.side .fine{font-size:15px;margin:.3em 0}
+.doc{background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 18px 50px #0b1f5566}
+.bar{position:sticky;top:0;z-index:2;background:var(--red);color:#fff;border-radius:18px 18px 0 0;display:flex;align-items:center;gap:14px;padding:13px 20px;font-variant-numeric:tabular-nums}
+.bar .file{font-weight:600;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar #count{white-space:nowrap}.bar b{font-size:20px;min-width:2.6em;text-align:right}
+.sheet{padding:26px clamp(14px,3vw,34px) 20px}
+.name{font:700 52px/1 Serif4,Georgia,serif;text-align:center;letter-spacing:-.03em;margin:0 0 .2em}
+.sheet h2{font-size:25px;color:var(--red);margin:20px 0 2px;padding:0 8px}
+.line{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;background:none;border:1.5px dashed transparent;border-radius:6px;padding:5px 8px;font:500 19px/1.35 Serif4,Georgia,serif;min-height:38px;position:relative}
+.line .t{flex:0 1 auto}.line .p{margin-left:auto;font-variant-numeric:tabular-nums}
+.line i{flex:1 1 10px;border-bottom:1.5px dotted #9aa6bd;min-width:10px}
+.line.solo{justify-content:center;text-align:center;font-size:18px}
+.play .line:hover{border-color:#9dbfe9}
+.line{margin-block:1px}.line.ok{border-color:var(--edit);background:#eaf3fe;cursor:default}.line .fix{color:var(--edit);font-weight:700}
+.line.typing .fix{border-right:2px solid var(--edit)}
+.line.hint{border-color:var(--orange);background:#fff1e6}
+.line.no{animation:no .3s}.line .pen{position:absolute;right:8px;top:50%;translate:0 -50%;background:var(--red);color:#fff;font:700 15px/1 system-ui,sans-serif;padding:6px 10px;border-radius:20px}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ready .sheet>:not(.name){filter:blur(6px);user-select:none}
+.foot{border-top:1px solid #dde3f0;margin-top:18px;padding-top:10px}
+.gary{position:sticky;bottom:0;z-index:2;background:var(--ink);color:#fff;border-radius:0 0 18px 18px;display:flex;align-items:center;gap:14px;padding:10px 16px;min-height:76px}
+.gary svg{width:52px;height:56px;flex:none}.gary p{margin:0;flex:1;line-height:1.35}
+.gary button{background:none;border:1.5px solid #8b9bc0;border-radius:30px;padding:9px 14px;font-size:15px;line-height:1.2;white-space:nowrap}.gary button:hover{background:#26365c}
+.brow{transition:transform .3s;transform-box:fill-box;transform-origin:center}.happy .bl{transform:translateY(-1.5px) rotate(24deg)}.happy .br{transform:translateY(-1.5px) rotate(-24deg)}
+footer{max-width:1120px;margin:auto;padding:0 max(5vw,18px) 40px;font-size:15px;color:var(--pale)}
+@media(max-width:820px){main{grid-template-columns:1fr;padding-top:8px;gap:26px}.side{position:static}
+ body.playing nav,body.playing .side,body.playing footer{display:none}body.playing main{padding:0}body.playing .doc,body.playing .bar,body.playing .gary{border-radius:0}
+ .bar{padding:11px 16px}.sheet{padding-top:18px}.name{font-size:42px}.line{font-size:18px;min-height:36px;padding-block:4px}.sheet h2{font-size:22px;margin-top:14px}.gary{padding:8px 12px;gap:10px}.doc:not(.ready):not(.play) .gary,.doc:not(.ready):not(.play) .bar{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><a class="home" href="./"><img src="icon.png" width="32" height="32" alt="">Pagelark</a><a href="./">About the app</a></nav>
+<main>
+<div class="side" id="side">
+ <section id="intro"><h1>The worst menu in the world</h1>
+  <p>Gary typed his restaurant’s menu himself. Ten lines are wrong. Tap each one before he prints 500 copies.</p>
+  <p class="dare" id="dare" hidden></p>
+  <button class="big" id="start">Start fixing</button>
+  <p class="fine">Tap a line that was fine and you lose 5 seconds.</p></section>
+ <section id="done" hidden tabindex="-1"><h1 id="rank"></h1><div class="time" id="total"></div><p id="sum"></p>
+  <button class="big" id="share">Challenge a friend</button><button class="plain" id="again">Play a new menu</button><p class="fine" id="copied" role="status"></p>
+  <div class="real"><h2>Got a real PDF with a typo?</h2><p>I made Pagelark for that. Tap the line, type, and save. Editing normal PDF text is free, with no ads and no account.</p>
+  <a class="big" id="store" href="https://play.google.com/store/apps/details?id=io.github.a14049436_cyber.pagelark&amp;referrer=utm_source%3Dpagelarkapp%26utm_medium%3Dgame%26utm_campaign%3Dworst_menu">Get Pagelark on Google Play</a><p class="fine">For Android 10 or later.</p></div></section>
+</div>
+<div class="doc ready" id="doc">
+ <div class="bar"><span class="file">Menu_FINAL_final3.pdf</span><span id="count" aria-label="Mistakes fixed">0 of 10</span><b id="clock">0:00</b></div>
+ <div class="sheet" id="sheet" inert></div>
+ <div class="gary" id="gary"><svg viewBox="0 0 52 56" aria-hidden="true"><path fill="#fff" d="M12 21V13a8 8 0 0 1 5-11 11 11 0 0 1 18 0 8 8 0 0 1 5 11v8z"/><path fill="#d6e0f5" d="M12 17h28v5H12z"/><path fill="#f3b98f" d="M12 22h28v14a14 14 0 0 1-28 0z"/><circle cx="20.5" cy="30" r="2" fill="#14203a"/><circle cx="31.5" cy="30" r="2" fill="#14203a"/><path class="brow bl" d="M17 26.500l6-2.500" stroke="#5a3320" stroke-width="2" stroke-linecap="round"/><path class="brow br" d="M35 26.500l-6-2.500" stroke="#5a3320" stroke-width="2" stroke-linecap="round"/><path fill="#5a3320" d="M26 36c-3-3-8-2-11 2 4 2 8 2 11 0 3 2 7 2 11 0-3-4-8-5-11-2z"/><path fill="#e59b6d" d="M24 32h4l1 4h-6z"/><path d="M22 43q4 2 8 0" stroke="#8a4b32" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+  <p id="says" aria-live="polite">“It’s a good menu. I checked it twice.”</p><button id="hint" hidden>Show me one<br>(+10 seconds)</button></div>
+</div>
+</main>
+<footer>Gary, his restaurant and his spelling are made up. No ads and no tracking. Your best time is saved only in your own browser.</footer>
+<script>
+(()=>{
+// right line, right word, wrong word, what Gary says, price; * = best jokes, used in the first menu
+const P={
+Starters:[["Crispy fried chicken","chicken","children","“The children can go home now.”","9.50",1],["Soup of the day","Soup","Soap","“That explains the bubbles.”","6.00"],["Garlic bread","bread","beard","“Nobody ever finished that one.”","5.00"],["Smoked salmon on toast","salmon","Simon","“Simon says thank you.”","11.00",1],["Buffalo chicken wings","wings","wigs","“I did wonder about the hair.”","8.50"],["Potato wedges","wedges","wedgies","“Customers did leave uncomfortable.”","6.50"],["Caesar salad","Caesar","Geezer","“My uncle was flattered.”","8.00"],["Prawn cocktail","Prawn","Pawn","“Chess players loved it.”","9.00"]],
+Mains:[["Spaghetti with meatballs","meatballs","mothballs","“It did keep the moths away.”","14.00",1],["Classic beef burger","burger","burglar","“He took the fries as well.”","13.00",1],["Vegetarian lasagne","Vegetarian","Veterinarian","“The vet has been told.”","13.50",1],["Sausage and mash with gravy","gravy","gravel","“So that’s why it was crunchy.”","14.00",1],["Green curry with rice","rice","mice","“Please don’t tell the inspector.”","13.00",1],["Fish and chips","chips","ships","“The portions were enormous.”","14.50"],["Slow-cooked lamb","lamb","lamp","“It was a very light meal.”","17.00"],["Roast duck with orange","duck","duke","“The palace has stopped calling.”","18.00"],["Mussels in white wine","Mussels","Muscles","“The gym next door will be sad.”","16.00"],["Grilled sea bass","bass","boss","“He’s back at his desk.”","17.50"]],
+Desserts:[["Apple pie with custard","custard","mustard","“Three people ordered seconds.”","7.00",1],["Carrot cake","Carrot","Parrot","“He kept repeating the order.”","6.50",1],["Banana split","split","spit","“We’ve changed the spoons.”","7.50",1],["Chocolate mousse","mousse","moose","“It didn’t fit in the fridge.”","7.00"],["Strawberry cheesecake","cheesecake","cheesequake","“It was only a small one.”","7.50"],["Vanilla ice cream","cream","scream","“That was the brain freeze.”","5.00"]],
+Drinks:[["Iced coffee","coffee","coffin","“It was a stiff drink.”","5.00",1],["Sparkling water","water","waiter","“Kevin will miss the attention.”","3.50",1],["Pot of tea for two","tea","tears","“It was a quiet table.”","5.50"],["Fresh lime soda","lime","slime","“It was meant to be green.”","4.50"],["Hot chocolate","chocolate","chocolatte","“Fancy, but no.”","5.00"]]};
+const HEAD=["Fine dining since Tuesday","dining","dying","“Reviews should improve.”","",1];
+const FOOT=[["Please pay at the counter","pay","pray","“Some people did both.”","",1],["Tell us about any allergies","allergies","alligators","“We only ever had the one.”","",1],["We take cash and cards","cards","crabs","“The till was full of them.”",""],["All our eggs are free range","range","rage","“They were very angry eggs.”",""]];
+// real dishes that only look wrong
+const TRAP={Starters:[["Welsh rarebit","“That’s real. It’s posh cheese on toast.”","8.00"],["Devilled eggs","“Those are real. They just look evil.”","6.50"]],Mains:[["Toad in the hole","“That’s real. It’s sausages in batter.”","13.00"],["Bubble and squeak","“That’s real. It’s fried potato and cabbage.”","11.00"]],Desserts:[["Mud pie","“That’s real. It’s chocolate.”","7.00"],["Eton mess","“That’s real. It’s meant to look like that.”","7.50"]]};
+const FINE=["“Hey, that one was right!”","“I spelled that one myself. Correctly.”","“Leave that alone, please.”","“That’s how it’s spelled. I looked it up.”"];
+const RANKS=[[25,"Gary wants to hire you"],[45,"The menu is saved"],[75,"Just in time for the printer"],[1e9,"Gary printed 40 copies while you looked"]];
+const $=i=>document.getElementById(i),N=10,q=new URLSearchParams(location.search);
+const num=(k,max)=>{const v=q.get(k);return /^\d{1,6}$/.test(v||"")&&+v>0&&+v<=max?+v:0};
+let seed=num("m",999999)||1,dare=num("t",3600),t0,extra,found,wrong,tick,on=false,rows;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+function build(){
+ const r=rng(seed*7919),mix=a=>a.map(x=>[r()-(seed===1&&x[5]?1:0),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ const pick={},all=[HEAD],traps=mix(Object.keys(TRAP)).slice(0,2);
+ for(const s in P){const n=s==="Mains"?6:s==="Drinks"?4:5,tr=traps.includes(s);pick[s]=mix(P[s]).slice(0,n-(tr?1:0));all.push(...pick[s]);
+  if(tr){const c=TRAP[s][Math.floor(r()*TRAP[s].length)];pick[s].splice(1+Math.floor(r()*3),0,{trap:c})}}
+ const foot=mix(FOOT).slice(0,3);all.push(...foot);
+ const bad=new Set(mix(all).slice(0,N)),sh=$("sheet");sh.replaceChildren();rows=[];
+ const add=(d,to,solo)=>{const b=el("button","line"+(solo?" solo":""));b.type="button";const t=el("span","t");
+  const tr=d.trap,isBad=!tr&&bad.has(d),txt=tr?tr[0]:d[0];
+  if(isBad){const i=txt.indexOf(d[1]);t.append(txt.slice(0,i));const f=el("span","w",d[2]);t.append(f,txt.slice(i+d[1].length))}else t.textContent=txt;
+  b.append(t);if(!solo)b.append(el("i"),el("span","p",tr?tr[2]:d[4]));
+  const o={b,d,bad:isBad,done:false,trap:tr};b.onclick=()=>tap(o);rows.push(o);to.append(b)};
+ sh.append(el("p","name","Gary’s"));add(HEAD,sh,1);
+ for(const s in pick){sh.append(el("h2","",s));pick[s].forEach(d=>add(d,sh))}
+ const f=el("div","foot");foot.forEach(d=>add(d,f,1));sh.append(f);
+}
+const say=s=>$("says").textContent=s,secs=()=>(performance.now()-t0)/1000+extra;
+function tap(o){
+ if(!on||o.done)return;
+ if(o.bad){o.done=true;found++;o.b.classList.remove("hint");o.b.classList.add("ok");type(o);say(o.d[3]);$("count").textContent=found+" of "+N;if(found===N)finish()}
+ else{wrong++;extra+=5;say(o.trap?o.trap[1]:FINE[wrong%FINE.length]);o.b.querySelector(".pen")?.remove();const p=el("span","pen","+5 seconds");o.b.append(p);o.b.classList.remove("no");void o.b.offsetWidth;o.b.classList.add("no");setTimeout(()=>p.remove(),900);show()}
+}
+function type(o){const w=o.b.querySelector(".w"),to=o.d[1];w.className="fix";if(calm){w.textContent=to;return}
+ let s=o.d[2],k=0;while(k<s.length&&k<to.length&&s[k]===to[k])k++;o.b.classList.add("typing");
+ const id=setInterval(()=>{if(s!==to.slice(0,s.length)||s.length>to.length)s=s.slice(0,-1);else if(s.length<to.length)s=to.slice(0,s.length+1);w.textContent=s;if(s===to){clearInterval(id);setTimeout(()=>o.b.classList.remove("typing"),250)}},38)}
+const show=()=>$("clock").textContent=mmss(secs());
+function start(){build();found=wrong=extra=0;t0=performance.now();on=true;$("doc").classList.remove("ready");$("doc").classList.add("play");$("gary").classList.remove("happy");$("sheet").inert=false;$("hint").hidden=false;$("count").textContent="0 of "+N;$("copied").textContent="";
+ $("intro").hidden=false;$("done").hidden=true;$("start").hidden=true;$("dare").hidden=true;document.body.classList.add("playing");say("“It’s a good menu. I checked it twice.”");scrollTo(0,0);show();clearInterval(tick);tick=setInterval(show,250)}
+function hint(){const o=rows.find(x=>x.bad&&!x.done&&!x.b.classList.contains("hint"))||rows.find(x=>x.bad&&!x.done);if(!on||!o)return;if(!o.b.classList.contains("hint")){extra+=10;o.b.classList.add("hint");say("“Fine. Maybe look at that one.”");show()}o.b.scrollIntoView({block:"center",behavior:calm?"auto":"smooth"})}
+let last=0;
+function finish(){on=false;clearInterval(tick);last=Math.max(1,Math.round(secs()));$("clock").textContent=mmss(last);$("hint").hidden=true;$("gary").classList.add("happy");
+ setTimeout(()=>{document.body.classList.remove("playing");$("doc").classList.remove("play");$("intro").hidden=true;$("done").hidden=false;
+  say("“I owe you lunch. Not from here.”");$("rank").textContent=RANKS.find(r=>last<=r[0])[1];const T=$("total");T.replaceChildren(String(last),el("small","",last===1?"second":"seconds"));
+  let best=0;try{best=+localStorage.getItem("menuBest")||0;if(!best||last<best)localStorage.setItem("menuBest",last)}catch(e){}
+  let m=wrong?"You tapped "+wrong+(wrong===1?" line that was":" lines that were")+" fine.":"You didn’t tap a single wrong line.";
+  if(dare)m+=last<dare?" You beat your friend by "+(dare-last)+(dare-last===1?" second.":" seconds."):last===dare?" That’s a tie with your friend.":" Your friend is still ahead by "+(last-dare)+(last-dare===1?" second.":" seconds.");
+  else if(best&&last<best)m+=" That’s your best time so far.";else if(best)m+=" Your best is "+best+" seconds.";
+  $("sum").textContent=m;scrollTo(0,0);$("done").focus({preventScroll:true})},1500)}
+async function share(){const url="https://pagelarkapp.com/menu?m="+seed+"&t="+last,text="I fixed Gary’s terrible menu in "+last+" seconds. Can you beat me?";
+ if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(text+" "+url);$("copied").textContent="Copied. Paste it to a friend and they get the same menu."}catch(e){prompt("Copy this and send it to a friend:",text+" "+url)}}
+$("start").onclick=start;$("hint").onclick=hint;$("share").onclick=share;
+$("again").onclick=()=>{seed=2+Math.floor(Math.random()*99990);dare=0;start()};
+if(dare){$("dare").textContent="Your friend fixed this menu in "+dare+" seconds. Beat them.";$("dare").hidden=false}
+build();
+})();
+</script></body></html>
