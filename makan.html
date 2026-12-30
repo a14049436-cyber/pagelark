@@ -307,9 +307,10 @@ function claim(){
 
 /* ---- Reading a receipt photo. It all runs in the browser, so the photo is never uploaded. ---- */
 var TESS="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js",worker=null;
+var ready1=false;
 function lib(){return window.Tesseract?Promise.resolve():new Promise(function(ok,no){var e=document.createElement("script");e.src=TESS;e.crossOrigin="anonymous";e.integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM";e.onload=ok;e.onerror=function(){e.remove();no(new Error("load"))};document.head.appendChild(e)})}
 function reader(){if(worker)return worker;
- worker=lib().then(function(){return Tesseract.createWorker("eng",1,{logger:function(m){var b=$("bar");if(m.status==="recognizing text")b.value=Math.max(b.value,30+m.progress*20);else b.value=Math.max(b.value,5+(m.progress||0)*20)}})})
+ worker=lib().then(function(){return Tesseract.createWorker("eng",1,{logger:function(m){var b=$("bar");if(!b.hidden&&m.status==="recognizing text")scanMsg("Reading the receipt.");if(m.status==="recognizing text")b.value=Math.max(b.value,30+m.progress*20);else b.value=Math.max(b.value,5+(m.progress||0)*20)}})})
  .then(function(w){return w});
  worker.catch(function(){worker=null});return worker}
 function loadImg(f){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){no(new Error("image"))};i.src=URL.createObjectURL(f)})}
@@ -390,17 +391,20 @@ function applyScan(o){
  render();
  return {ok:ok,target:target,n:o.items.length}}
 function scanMsg(s,c){$("sn").className="note"+(c?" "+c:"");$("sn").textContent=s}
+// Start the download as soon as someone taps the button, so it runs while they take the photo
+$("photo").addEventListener("click",function(){reader().catch(function(){})});
 $("photo").addEventListener("change",function(){
  var f=this.files[0],inp=this;if(!f)return;if(isDemo){S=load();isDemo=false;$("reset").textContent="Start a new bill";say("");render()}
- inp.disabled=true;$("bar").hidden=false;$("bar").value=3;scanMsg("Reading the receipt. The first time takes a little longer.");
- var pic;loadImg(f).then(function(i){pic=i;$("shot").src=i.src;$("see").hidden=false;return reader()}).then(function(w){return readAll(w,prep(pic))}).then(function(o){window.makan.text=o.text;
+ inp.disabled=true;$("bar").hidden=false;$("bar").value=3;scanMsg(ready1?"Reading the receipt.":"Getting the text reader. This only happens the first time, about 5 MB.");
+ var late=setTimeout(function(){if(!ready1)scanMsg("Still getting the text reader, as your connection is slow. You can add names or type dishes while you wait.")},12000);
+ var pic;loadImg(f).then(function(i){pic=i;$("shot").src=i.src;$("see").hidden=false;return reader()}).then(function(w){ready1=true;clearTimeout(late);scanMsg("Reading the receipt.");return readAll(w,prep(pic))}).then(function(o){window.makan.text=o.text;
   if(!o.items.length){scanMsg("I couldn’t find any prices in that photo. Try again with the receipt flat, in good light and filling the picture.","err");return}
   var a=applyScan(o),d=a.n===1?"1 dish":a.n+" dishes",next=S.people.length?" Now tap who ate what.":" Now add who’s eating.";
   $("sp").hidden=false;
   if(a.ok)scanMsg("Found "+d+", and they add up to the receipt total of "+money(a.target)+"."+next,"good");
   else if(a.target)scanMsg("Found "+d+", but they come to "+money(calcAll())+" and the receipt seems to say "+money(a.target)+". Check them against the photo.","err");
   else scanMsg("Found "+d+". I couldn’t read the total, so check them against the photo.","err")
- }).catch(function(e){scanMsg(e&&e.message==="image"?"That photo couldn’t be opened. Try a JPG or a screenshot.":"The text reader didn’t load. Check your connection and try again, or type the dishes in.","err")}).then(function(){inp.disabled=false;inp.value="";$("bar").hidden=true})});
+ }).catch(function(e){scanMsg(e&&e.message==="image"?"That photo couldn’t be opened. Try a JPG or a screenshot.":"The text reader didn’t load. Check your connection and try again, or type the dishes in.","err")}).then(function(){clearTimeout(late);inp.disabled=false;inp.value="";$("bar").hidden=true})});
 function calcAll(){var sub=S.items.reduce(function(a,i){return a+cents(i.price)},0),n=sub-Math.min(cents(S.disc),sub),v=Math.round(n*num(S.svc)/100);return n+v+Math.round((n+v)*num(S.gst)/100)}
 
 /* ---- The form ---- */
