@@ -95,3 +95,5 @@ footer p{margin:10px 0 0;max-width:48em}
 @media (max-width:520px){.wrap{padding-left:18px;padding-right:18px}.files li{flex-wrap:wrap}.files .name{flex-basis:calc(100% - 64px)}.icons{margin-left:auto}.btn{width:100%;text-align:center}.drop .btn{width:auto}nav .wrap{gap:0 18px}nav .brand{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 #picked{margin:22px 0 0;font-weight:600;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:18px 0}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}

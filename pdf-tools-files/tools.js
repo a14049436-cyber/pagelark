@@ -300,15 +300,18 @@ const tools = {
       const f = files.find(isPdf); if (!f) throw new Say('Choose a PDF file.');
       file = f; opened('Choose a different PDF'); $('#picked').textContent = `${f.name}, ${size(f.size)}`; ui.go.disabled = false;
     });
-    document.querySelectorAll('input[name=goal]').forEach(r => r.onchange = () => { $('#flat').hidden = !+picked('goal'); });
+    const limits = () => { $('#flat').hidden = !+picked('goal'); };
+    document.querySelectorAll('input[name=goal]').forEach(r => r.onchange = limits); limits();
     ui.go.onclick = () => run(async () => {
-      const goal = +picked('goal') * 1000, steps = [[2000, 0.75], [1500, 0.62], [1100, 0.5], [800, 0.38]];
-      let best = null, flat = false;
+      const goal = +picked('goal') * 1000, steps = [[2000, 0.75], [1600, 0.65], [1350, 0.58], [1150, 0.5], [1000, 0.45], [880, 0.4], [800, 0.36], [800, 0.28]];
+      let best = null, flat = false, tries = 0;
       if (goal && file.size <= goal) { showDone('It is already small enough', `Your PDF is ${size(file.size)}, which is under ${size(goal)}. You can send it as it is.`); return; }
-      for (const [i, s] of (goal ? steps : [steps[1]]).entries()) {
-        const bytes = await shrink(file, ...s, goal ? `Try ${i + 1}: ` : '');
+      for (let i = goal ? 0 : 1; i < steps.length; i++) {
+        const bytes = await shrink(file, ...steps[i], goal ? `Try ${++tries}: ` : '');
         if (!best || bytes.length < best.length) best = bytes;
-        if (goal && best.length <= goal) break;
+        if (!goal || best.length <= goal) break;
+        // a long way off: skip ahead, but always finish on the smallest setting
+        if (bytes.length > goal * 2 && i < steps.length - 3) i++;
       }
       if (goal && best.length > goal && $('#pics').checked) {
         for (const s of [[150, 0.65], [110, 0.55], [85, 0.45]]) {
