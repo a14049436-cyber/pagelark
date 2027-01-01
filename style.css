@@ -22,3 +22,5 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--mute)}footer 
 @media(max-width:820px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.art{grid-template-columns:1fr}.art aside{position:static;max-width:250px;margin:auto}}
 @media(max-width:640px){nav .in{gap:0 12px}nav a{font-size:15px;white-space:nowrap}nav .home{font-size:20px;gap:8px}nav .home img{width:28px;height:28px}.hero .in,.two{grid-template-columns:1fr}.hero .pic{height:360px}.hero .pic img{width:260px;right:12%}.hero .pic svg{width:130px}.feat{gap:22px 14px}.feat div.p{height:230px;padding:18px 14px 0}}
 @media(max-width:350px){nav a[href="gary"]{display:none}}
+
+@media(max-width:460px){nav .home:not(:has(~.app-btn)){flex-basis:100%}nav .in{column-gap:16px}}
