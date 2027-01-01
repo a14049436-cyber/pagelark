@@ -30,7 +30,8 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
 const isImage = f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name);
 const picked = name => $(`input[name="${name}"]:checked`)?.value;
-const breathe = () => new Promise(r => setTimeout(r));
+// Lets the page redraw. When the tab is hidden, timers are slowed to one a second, so use a message instead.
+const breathe = () => new Promise(r => { if (!document.hidden) return setTimeout(r); const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
 const toBlob = (c, type, q) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Say('Your browser ran out of memory. Try fewer or smaller files.')), type, q));
 function canvas(w, h) { const c = el('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
 function drop(c) { c.width = c.height = 0; } // frees memory straight away on phones
