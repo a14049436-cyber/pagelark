@@ -305,14 +305,23 @@ const tools = {
     document.querySelectorAll('input[name=goal]').forEach(r => r.onchange = limits); limits();
     ui.go.onclick = () => run(async () => {
       const goal = +picked('goal') * 1000, steps = [[2000, 0.75], [1600, 0.65], [1350, 0.58], [1150, 0.5], [1000, 0.45], [880, 0.4], [800, 0.36], [800, 0.28]];
-      let best = null, flat = false, tries = 0;
+      let best = null, flat = false, tries = 0, over = -1, fits = -1;
       if (goal && file.size <= goal) { showDone('It is already small enough', `Your PDF is ${size(file.size)}, which is under ${size(goal)}. You can send it as it is.`); return; }
       for (let i = goal ? 0 : 1; i < steps.length; i++) {
         const bytes = await shrink(file, ...steps[i], goal ? `Try ${++tries}: ` : '');
         if (!best || bytes.length < best.length) best = bytes;
-        if (!goal || best.length <= goal) break;
+        if (!goal || best.length <= goal) { fits = i; break; }
+        over = i;
         // a long way off: skip ahead, but always finish on the smallest setting
         if (bytes.length > goal * 2 && i < steps.length - 3) i++;
+      }
+      // small limits: the steps are coarse, so look between the last two for the sharpest version that still fits
+      if (goal && goal <= 200000 && fits > 0 && over >= 0) {
+        for (let lo = over, hi = fits, n = 0; n < 4; n++) {
+          const t = (lo + hi) / 2, a = steps[Math.floor(t)], b = steps[Math.ceil(t)], f = t - Math.floor(t), mix = j => a[j] + (b[j] - a[j]) * f;
+          const bytes = await shrink(file, Math.round(mix(0)), mix(1), `Try ${++tries}: `);
+          if (bytes.length <= goal) { hi = t; if (bytes.length > best.length) best = bytes; } else lo = t;
+        }
       }
       if (goal && best.length > goal && $('#pics').checked) {
         for (const s of [[150, 0.65], [110, 0.55], [85, 0.45]]) {
